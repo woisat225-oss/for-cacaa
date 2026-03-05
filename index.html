@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Cacaa ✧</title>
+    <!-- Tailwind CSS untuk Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0B0B1A; /* Warna langit malam gelap */
+            color: white;
+            overflow: hidden; /* Mencegah scroll */
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .font-romantic {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .content-layer {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Animasi Mengambang */
+        .float-anim {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Animasi Denyut Jantung */
+        .pulse-heart {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* Transisi Teks */
+        .fade-in-out {
+            opacity: 0;
+            transition: opacity 2s ease-in-out, transform 2s ease-in-out;
+            transform: translateY(20px);
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .fade-in-out.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Efek Glow */
+        .glow-text {
+            text-shadow: 0 0 10px rgba(255, 182, 193, 0.7), 0 0 20px rgba(255, 105, 180, 0.5);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 30px rgba(255, 192, 203, 0.2);
+            transform: scale(0.9);
+            opacity: 0;
+            transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        .card.show {
+            transform: scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Sembunyikan elemen */
+        .hidden-element {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas untuk bintang jatuh dan kelap-kelip -->
+    <canvas id="canvas-container"></canvas>
+
+    <!-- Layar Utama -->
+    <div class="content-layer" id="main-container">
+        
+        <!-- Layar 1: Tombol Pembuka -->
+        <div id="intro-screen" class="flex flex-col items-center justify-center transition-opacity duration-1000">
+            <i class="fa-solid fa-envelope float-anim text-6xl mb-6 text-pink-300 drop-shadow-[0_0_15px_rgba(244,114,182,0.6)]"></i>
+            <h1 class="text-2xl md:text-3xl font-light mb-8 text-center px-4">Ada pesan spesial buat <span class="font-romantic text-4xl text-pink-400 font-bold">Cacaa</span>...</h1>
+            <button id="start-btn" class="px-8 py-3 rounded-full bg-transparent border-2 border-pink-400 text-pink-300 hover:bg-pink-400 hover:text-white transition-all duration-300 tracking-wider text-sm uppercase font-semibold flex items-center gap-2 group shadow-[0_0_15px_rgba(244,114,182,0.3)] hover:shadow-[0_0_25px_rgba(244,114,182,0.6)]">
+                Buka Pesannya <i class="fa-solid fa-heart pulse-heart text-pink-500 group-hover:text-white"></i>
+            </button>
+        </div>
+
+        <!-- Layar 2: Urutan Teks Romantis -->
+        <div id="story-screen" class="hidden-element absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full">
+            <h2 id="story-text" class="text-2xl md:text-4xl lg:text-5xl font-light leading-relaxed fade-in-out font-romantic text-pink-100"></h2>
+        </div>
+
+        <!-- Layar 3: Kartu Ucapan Utama -->
+        <div id="final-screen" class="hidden-element w-full max-w-lg px-4">
+            <div class="card rounded-3xl p-8 md:p-10 text-center relative overflow-hidden">
+                <!-- Dekorasi -->
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-pink-400 to-transparent"></div>
+                
+                <i class="fa-solid fa-cake-candles text-5xl md:text-6xl text-pink-400 mb-6 drop-shadow-[0_0_15px_rgba(244,114,182,0.8)]"></i>
+                
+                <h1 class="font-romantic text-5xl md:text-6xl text-white mb-2 glow-text">Selamat Ulang Tahun,</h1>
+                <h1 class="font-romantic text-6xl md:text-7xl text-pink-400 font-bold mb-8 glow-text">Cacaa! ✨</h1>
+                
+                <div class="space-y-4 text-sm md:text-base text-gray-200 font-light leading-relaxed">
+                    <p>Semoga di umur yang baru ini, kamu semakin bahagia, sehat selalu, dan semua yang kamu semogakan perlahan bisa terwujud.</p>
+                    <p>Makasih ya udah lahir ke dunia ini dan jadi orang yang selalu bisa bikin hariku lebih berwarna.</p>
+                    <p class="font-medium text-pink-200 text-lg mt-4 italic">
+                        "Jangan pernah hilang senyum manisnya ya, karena dunia butuh senyum itu. Terutama duniaku."
+                    </p>
+                </div>
+
+                <div class="mt-10 flex justify-center space-x-4">
+                    <i class="fa-solid fa-star text-yellow-300 text-xs opacity-50"></i>
+                    <i class="fa-solid fa-star text-yellow-300 text-sm opacity-80"></i>
+                    <i class="fa-solid fa-star text-yellow-300 text-lg"></i>
+                    <i class="fa-solid fa-star text-yellow-300 text-sm opacity-80"></i>
+                    <i class="fa-solid fa-star text-yellow-300 text-xs opacity-50"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script Logika dan Animasi Canvas -->
+    <script>
+        // --- 1. SETUP CANVAS BINTANG ---
+        const canvas = document.getElementById('canvas-container');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let stars = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Star {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 1.5;
+                this.blinkSpeed = 0.005 + Math.random() * 0.01;
+                this.alpha = Math.random();
+                this.alphaDir = Math.random() > 0.5 ? 1 : -1;
+                this.color = Math.random() > 0.8 ? '#fbcfe8' : '#ffffff'; // Beberapa bintang warna pink muda
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.alpha;
+                ctx.fill();
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.globalAlpha = 1; // Reset
+            }
+
+            update() {
+                this.alpha += this.blinkSpeed * this.alphaDir;
+                if (this.alpha <= 0.1) {
+                    this.alphaDir = 1;
+                } else if (this.alpha >= 1) {
+                    this.alphaDir = -1;
+                }
+                
+                // Gerakan pelan ke atas
+                this.y -= 0.2;
+                if (this.y < 0) {
+                    this.y = height;
+                    this.x = Math.random() * width;
+                }
+            }
+        }
+
+        // Buat bintang
+        for (let i = 0; i < 150; i++) {
+            stars.push(new Star());
+        }
+
+        function animateStars() {
+            ctx.clearRect(0, 0, width, height);
+            stars.forEach(star => {
+                star.update();
+                star.draw();
+            });
+            requestAnimationFrame(animateStars);
+        }
+        animateStars();
+
+        // --- 2. LOGIKA CERITA & TRANSISI ---
+        const messages = [
+            "Hai, Cacaa...",
+            "Tahu nggak hari ini hari apa?",
+            "Hari ini spesial banget...",
+            "Karena di hari ini, seseorang yang luar biasa lahir ke dunia.",
+            "Seseorang yang kehadirannya selalu bikin hariku lebih cerah.",
+            "Mungkin aku nggak jago merangkai kata-kata yang puitis...",
+            "Tapi satu hal yang pasti...",
+            "Aku bersyukur banget bisa kenal sama kamu.",
+            "Jadi, di hari yang spesial ini..."
+        ];
+
+        const introScreen = document.getElementById('intro-screen');
+        const storyScreen = document.getElementById('story-screen');
+        const storyText = document.getElementById('story-text');
+        const finalScreen = document.getElementById('final-screen');
+        const card = document.querySelector('.card');
+        const startBtn = document.getElementById('start-btn');
+
+        startBtn.addEventListener('click', () => {
+            // Hilangkan layar intro
+            introScreen.style.opacity = '0';
+            setTimeout(() => {
+                introScreen.classList.add('hidden-element');
+                storyScreen.classList.remove('hidden-element');
+                playStory();
+            }, 1000);
+        });
+
+        async function playStory() {
+            for (let i = 0; i < messages.length; i++) {
+                // Set text
+                storyText.innerText = messages[i];
+                
+                // Fade In
+                setTimeout(() => {
+                    storyText.classList.add('visible');
+                }, 100);
+
+                // Tunggu beberapa detik (sesuaikan durasi baca)
+                const readTime = messages[i].length > 40 ? 4000 : 3000;
+                await new Promise(r => setTimeout(r, readTime));
+
+                // Fade Out
+                storyText.classList.remove('visible');
+                
+                // Tunggu sampai fade out selesai sebelum lanjut ke teks berikutnya
+                await new Promise(r => setTimeout(r, 1500));
+            }
+
+            // Setelah semua teks selesai, tampilkan layar akhir (Kartu Ucapan)
+            showFinalScreen();
+        }
+
+        function showFinalScreen() {
+            storyScreen.classList.add('hidden-element');
+            finalScreen.classList.remove('hidden-element');
+            
+            // Beri sedikit delay agar transisi mulus, lalu munculkan kartu
+            setTimeout(() => {
+                card.classList.add('show');
+                
+                // Tambahkan efek partikel (confetti sederhana/bintang jatuh cepat)
+                createShootingStars();
+            }, 500);
+        }
+
+        // Efek tambahan saat kartu terbuka
+        function createShootingStars() {
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    const x = Math.random() * width;
+                    const y = 0;
+                    ctx.beginPath();
+                    ctx.moveTo(x, y);
+                    ctx.lineTo(x - 50, y + 100);
+                    ctx.strokeStyle = "rgba(255, 255, 255, 0.5)";
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
+            }, 500);
+        }
+
+    </script>
+</body>
+</html>
